@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 부산시 예산안 19조 3,513억 원 | 인터랙티브 시각화 브리핑</title>
+
+  <!-- Fonts: Geometric Sans (Montserrat) + Pretendard (from DESIGN.md Section 3) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       Sticky Navigation Bar (◎ Target Icon + 4-Dot Indicator + Quick PDF CTA)
+       ====================================================================== -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand-logo">
+        <span class="target-icon" aria-hidden="true"></span>
+        <span>부산시 2027 예산안</span>
+        <span class="brand-tag">19.35조</span>
+      </a>
+
+      <nav class="nav-links" aria-label="섹션 탐색">
+        <a href="#briefing-hub" class="nav-link">영상·자료실</a>
+        <a href="#sec-01" class="nav-link">01 총괄·재원구조</a>
+        <a href="#sec-02" class="nav-link">02 4대중점·16대과제</a>
+        <a href="#sec-03" class="nav-link">03 분야별 심층사업</a>
+        <a href="#sec-04" class="nav-link">04 2027 로드맵</a>
+        <a href="#sec-05" class="nav-link">05 시민체감 변화</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="dot-indicator" id="navDotIndicator" title="MBE 슬라이드 인디케이터">
+          <span class="hollow"></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <a
+          href="./assets/11-9(%EC%9B%94)%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C_%EC%9A%94%EC%95%BD_%EC%8B%9C%EA%B0%81%ED%99%94.pdf"
+          download="11-9(월)_보도자료_요약_시각화.pdf"
+          data-download-summary-pdf
+          class="mbe-btn mbe-btn--sm"
+        >
+          ⬇ 요약 PDF 다운로드
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         Archetype 1: Cover / Hero Stage (MBE Pastel Neo-Memphis Frame)
+         ==================================================================== -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="mbe-frame-stage hero-stage">
+
+          <!-- Corner Anchor Block: Top-Right Pastel Pink Wave + Parallel Line -->
+          <svg class="corner-pink-wave" viewBox="0 0 280 190" fill="none" aria-hidden="true">
+            <path d="M70 0H280V165C220 155 185 110 145 72C112 40 92 18 70 0Z" fill="#F7B4C6" />
+            <path d="M52 0C78 24 102 48 136 80C178 120 214 166 280 178" stroke="#101010" stroke-width="1.8" />
+          </svg>
+
+          <!-- Corner Anchor Block: Bottom-Left Lavender Diagonal + Auxiliary Line -->
+          <svg class="corner-lavender-diag" viewBox="0 0 260 170" fill="none" aria-hidden="true">
+            <polygon points="0,35 225,170 0,170" fill="#B5B6E6" />
+            <line x1="0" y1="18" x2="252" y2="170" stroke="#101010" stroke-width="1.8" />
+          </svg>
+
+          <!-- Memphis Micro-Doodles: Offset Plus (+), Halftone Triangle, Squiggle -->
+          <svg class="memphis-deco" style="top:124px; left:52px; width:52px; height:52px;" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+            <g transform="rotate(28 30 30)">
+              <path d="M24 10H36V24H50V36H36V50H24V36H10V24H24V10Z" fill="#F7B4C6" />
+              <path d="M24 10H36V24H50V36H36V50H24V36H10V24H24V10Z" stroke="#101010" stroke-width="1.8" transform="translate(4 -3)" />
+            </g>
+          </svg>
+
+          <svg class="memphis-deco" style="top:138px; right:64px; width:64px; height:64px;" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+            <polygon points="34,8 60,54 8,54" fill="#B5B6E6" />
+            <polygon points="34,8 60,54 8,54" stroke="#101010" stroke-width="1.8" transform="translate(5 -4)" />
+          </svg>
+
+          <svg class="memphis-deco" style="bottom:195px; left:68px; width:78px; height:26px;" viewBox="0 0 80 26" fill="none" aria-hidden="true">
+            <path d="M3 16 Q 12 4, 21 16 T 39 16 T 57 16 T 75 16" stroke="#101010" stroke-width="2" fill="none" />
+            <path d="M6 21 Q 15 9, 24 21 T 42 21 T 60 21 T 78 21" stroke="#F7B4C6" stroke-width="2.5" fill="none" />
+          </svg>
+
+          <!-- Top Header Row inside Cover -->
+          <div class="section-top-meta" style="position:relative; z-index:2;">
+            <div class="work-review-header">
+              <span class="target-icon" aria-hidden="true"></span>
+              <span>BUSAN METROPOLITAN CITY · BUDGET 2027</span>
+            </div>
+            <span class="pill-badge">보도자료 발표 <strong>2026. 11. 9.(월)</strong> · 시의회 제출 <strong>11. 11.</strong></span>
+          </div>
+
+          <!-- Center Title Stack -->
+          <div class="hero-center">
+            <!-- Offset Blush Circle + Dot Matrix Behind Title -->
+            <svg class="hero-blush-orb" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+              <circle cx="66" cy="74" r="54" fill="#EAC6D0" />
+              <circle cx="72" cy="68" r="54" stroke="#101010" stroke-width="1.8" />
+            </svg>
+
+            <div class="mbe-kicker-wrap">
+              <span class="mbe-kicker" data-text="BUSAN 2027">BUSAN 2027</span>
+            </div>
+
+            <h1 class="hero-main-title">
+              2027년 부산시 예산안 <span class="highlight-amount">19조 3,513억 원</span>
+            </h1>
+            <p class="hero-subtitle">미래 대전환의 중심, 해양수도 부산! — 2026년 당초 대비 +1조 4,202억 원(+7.9%) 확대 편성</p>
+
+            <!-- Pill Meta Badges (DESIGN.md Section 3) -->
+            <div class="hero-pills">
+              <span class="pill-badge">예산총괄팀 <strong>세입·세출 요약</strong></span>
+              <span class="pill-badge">4대 중점투자 <strong>12조 8,180억 원</strong></span>
+              <span class="pill-badge">관리채무비율 <strong>적정 수준 유지</strong></span>
+            </div>
+
+            <!-- Primary Interactive CTAs -->
+            <div class="hero-cta-group">
+              <a
+                href="./assets/11-9(%EC%9B%94)%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C_%EC%9A%94%EC%95%BD_%EC%8B%9C%EA%B0%81%ED%99%94.pdf"
+                download="11-9(월)_보도자료_요약_시각화.pdf"
+                data-download-summary-pdf
+                class="mbe-btn"
+              >
+                ⬇ 요약 시각화 PDF 다운로드 (6p)
+              </a>
+              <a href="#briefing-hub" id="heroWatchVideoBtn" class="mbe-btn mbe-btn--lavender">
+                ▶ 발표자료 영상(MP4) 재생하기
+              </a>
+              <button type="button" data-open-pdf-modal class="mbe-btn mbe-btn--white">
+                📄 웹에서 요약 PDF 바로보기
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom 4 KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span>2027 총 예산안</span>
+                <span class="chevron-trio" aria-hidden="true"><span>&gt;</span><span>&gt;</span><span>&gt;</span></span>
+              </div>
+              <div class="kpi-value">19조 3,513억</div>
+              <span class="kpi-delta">▲ +1조 4,202억 (+7.9%)</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span>일반회계 / 특별회계</span>
+                <span>비중</span>
+              </div>
+              <div class="kpi-value">80.2% / 19.8%</div>
+              <span class="kpi-delta">일반 15.5조 · 특별 3.8조</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span>4대 중점투자 합계</span>
+                <span>전략투자</span>
+              </div>
+              <div class="kpi-value">12조 8,180억</div>
+              <span class="kpi-delta">전년 대비 +14.2% (+1.6조)</span>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span>최고 증가율 분야</span>
+                <span>핵심성장</span>
+              </div>
+              <div class="kpi-value">해양수도 +30.7%</div>
+              <span class="kpi-delta">혁신경제 +24.9% 동반 도약</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mayor Core Message Strip -->
+        <div class="quote-strip">
+          <strong>전재수 부산시장 핵심 메시지</strong>
+          <span>“2027년 예산안은 해양수도 부산의 미래 대전환을 본격화하는 첫걸음으로, 시정의 변화와 성과를 시민이 체감할 수 있도록 역점사업들을 충실히 담았으며, 관리채무비율은 적정 수준으로 유지했다.”</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Archetype 2 & 6: CONTENTS + Interactive MP4 Video Player + PDF Studio
+         ==================================================================== -->
+    <section id="briefing-hub" class="section-block" style="padding-top:24px;">
+      <div class="container">
+        <div class="briefing-grid">
+
+          <!-- Left Column: CONTENTS + PDF Download Card -->
+          <aside class="contents-panel">
+            <div>
+              <div class="contents-heading">
+                <h3>CONTENTS</h3>
+                <span class="chevron-trio" aria-hidden="true"><span>&gt;</span><span>&gt;</span><span>&gt;</span></span>
+              </div>
+              <ul class="toc-list">
+                <li class="toc-item">
+                  <a href="#sec-01">
+                    <span class="toc-badge">01</span>
+                    <span class="toc-text">
+                      <strong>예산안 전체 모습 · 재원 구조</strong>
+                      <span>증감 브리지(Waterfall) & 회계·세입 비중</span>
+                    </span>
+                  </a>
+                </li>
+                <li class="toc-item">
+                  <a href="#sec-02">
+                    <span class="toc-badge">02</span>
+                    <span class="toc-text">
+                      <strong>4대 투자중점 & 16대 추진과제</strong>
+                      <span>증가율·예산규모 인터랙티브 랭킹 비교</span>
+                    </span>
+                  </a>
+                </li>
+                <li class="toc-item">
+                  <a href="#sec-03">
+                    <span class="toc-badge">03</span>
+                    <span class="toc-text">
+                      <strong>4대 분야별 핵심 사업 심층 분석</strong>
+                      <span>해양수도 · 혁신경제 · 균형성장 · 시민행복</span>
+                    </span>
+                  </a>
+                </li>
+                <li class="toc-item">
+                  <a href="#sec-04">
+                    <span class="toc-badge">04</span>
+                    <span class="toc-text">
+                      <strong>2027 시민 체감 인프라 로드맵</strong>
+                      <span>월별 주요 개통·착공·무료화 타임라인</span>
+                    </span>
+                  </a>
+                </li>
+                <li class="toc-item">
+                  <a href="#sec-05">
+                    <span class="toc-badge">05</span>
+                    <span class="toc-text">
+                      <strong>2027 이렇게 달라집니다 (Before→After)</strong>
+                      <span>대상별 맞춤 혜택 필터 & 주요 신규사업</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Archetype 6: Pastel Pink Block for PDF Downloads -->
+            <div class="pdf-download-box">
+              <h4>📥 보도자료 요약 PDF 다운로드 센터</h4>
+              <p>시각화 요약 보고서(6p)와 원본 보도자료 PDF를 바로 내려받거나 브라우저에서 열람할 수 있습니다.</p>
+              <div class="pdf-btn-stack">
+                <a
+                  href="./assets/11-9(%EC%9B%94)%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C_%EC%9A%94%EC%95%BD_%EC%8B%9C%EA%B0%81%ED%99%94.pdf"
+                  download="11-9(월)_보도자료_요약_시각화.pdf"
+                  data-download-summary-pdf
+                  class="pdf-action-link"
+                >
+                  <span>📄 요약 시각화 보고서 PDF 다운로드</span>
+                  <span>1.2MB ⬇</span>
+                </a>
+                <button type="button" data-open-pdf-modal class="pdf-action-link secondary">
+                  <span>🔍 요약 시각화 PDF 화면 미리보기</span>
+                  <span>열기 ↗</span>
+                </button>
+                <a
+                  href="./assets/11-9(%EC%9B%94)%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C.pdf"
+                  download="11-9(월)_보도자료_원본.pdf"
+                  class="pdf-action-link secondary"
+                >
+                  <span>📎 보도자료 원문 PDF 다운로드</span>
+                  <span>778KB ⬇</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Column: MP4 Presentation Video Player -->
+          <div class="video-studio-card">
+            <div>
+              <div class="video-header-bar">
+                <div class="work-review-header">
+                  <span class="target-icon" aria-hidden="true"></span>
+                  <span>발표자료 브리핑 영상 (MP4 플레이어)</span>
+                </div>
+                <span class="pill-badge">파일명: <strong>11-9(월) 보도자료_발표자료.mp4</strong></span>
+              </div>
+
+              <div class="video-frame-wrap">
+                <video
+                  id="briefingVideo"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  src="./assets/11-9(%EC%9B%94)%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C_%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C.mp4"
+                >
+                  브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+                </video>
+              </div>
+            </div>
+
+            <!-- Interactive Custom Media Controls -->
+            <div class="video-custom-toolbar" style="margin-top:0;">
+              <div class="video-ctrl-left">
+                <button type="button" id="vidPlayBtn" class="ctrl-chip">▶ 재생</button>
+                <button type="button" id="vidMuteBtn" class="ctrl-chip">🔊 소리 켜짐</button>
+                <span id="vidTimeReadout" class="video-time-readout">00:00 / 00:00</span>
+              </div>
+              <div class="video-ctrl-right">
+                <span style="font-size:12px; font-weight:700; color:#4B5563;">배속:</span>
+                <button type="button" data-vid-speed="1" class="ctrl-chip lavender active">1.0x</button>
+                <button type="button" data-vid-speed="1.25" class="ctrl-chip lavender">1.25x</button>
+                <button type="button" data-vid-speed="1.5" class="ctrl-chip lavender">1.5x</button>
+                <button type="button" id="vidFsBtn" class="ctrl-chip">⛶ 전체화면</button>
+              </div>
+            </div>
+
+            <!-- Interactive Video Chapter Quick-Jump -->
+            <div class="video-chapters-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px;">
+                <strong>🎬 브리핑 구간 퀵 이동 (클릭 시 해당 시점 재생)</strong>
+                <span style="color:#4B5563;">총 재생시간 약 02분 46초</span>
+              </div>
+              <div class="video-chapter-Grid">
+                <button type="button" class="chapter-btn" data-vid-jump="0">
+                  <strong>00:00</strong>
+                  <span>예산 총괄 19.35조</span>
+                </button>
+                <button type="button" class="chapter-btn" data-vid-jump="38">
+                  <strong>00:38</strong>
+                  <span>회계 · 재원 구조</span>
+                </button>
+                <button type="button" class="chapter-btn" data-vid-jump="82">
+                  <strong>01:22</strong>
+                  <span>4대 중점 투자분야</span>
+                </button>
+                <button type="button" class="chapter-btn" data-vid-jump="128">
+                  <strong>02:08</strong>
+                  <span>2027 시민 체감변화</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ====================================================================
+         Section 01: 예산안 전체 모습 — 회계별·재원별 구조 분석 (PDF Pages 1~2)
+         ==================================================================== -->
+    <section id="sec-01" class="section-block">
+      <div class="container">
+        <div class="section-hero-row">
+          <div class="offset-number-badge">
+            <span class="dot-matrix" aria-hidden="true"></span>
+            <span class="fill-circle" aria-hidden="true"></span>
+            <span class="stroke-circle" aria-hidden="true"></span>
+            <span class="num-text">01</span>
+          </div>
+          <div class="section-title-group">
+            <div class="work-review-header" style="margin-bottom:4px;">
+              <span class="target-icon" aria-hidden="true"></span>
+              <span>Budget Overview &amp; Revenue Architecture</span>
+            </div>
+            <h2>예산안 전체 모습: 회계별·재원별 구조 분석</h2>
+            <p>2026년 당초 예산(17조 9,311억 원)에서 순증 +1조 4,202억 원(+7.9%)이 더해져 총 19조 3,513억 원이 편성되었습니다.</p>
+          </div>
+        </div>
+
+        <div class="two-col-analytics">
+          <!-- Interactive Waterfall Chart -->
+          <div class="mbe-card mbe-card--offset-pink">
+            <div class="card-subtitle-row">
+              <h3>2026 당초 → 2027 예산안 증감 브리지 (Waterfall)</h3>
+              <span class="pill-badge">막대를 클릭/호버해보세요</span>
+            </div>
+            <div id="waterfallStage" class="waterfall-stage"></div>
+            <div id="waterfallLabels" class="wf-label-row"></div>
+            <div class="wf-detail-banner">
+              <strong style="white-space:nowrap;">💡 선택 항목 해설</strong>
+              <span id="waterfallDetailText">순증 +1조 4,202억 원(+7.9%)을 기록하며 총 19조 3,513억 원 규모의 2027년 예산안이 편성되었습니다.</span>
+            </div>
+          </div>
+
+          <!-- Interactive Account Donut Chart -->
+          <div class="mbe-card mbe-card--offset-lavender">
+            <div class="card-subtitle-row">
+              <h3>2027년 회계별 비중 도넛 분석</h3>
+              <span class="pill-badge">단위: 억 원</span>
+            </div>
+            <div class="donut-flex">
+              <div class="donut-svg-wrap">
+                <svg id="accountDonutSvg" width="210" height="210" viewBox="0 0 210 210"></svg>
+                <div class="donut-center-label">
+                  <span id="donutCenterTitle">일반회계 (80.2%)</span>
+                  <strong id="donutCenterVal">15조 5,276억</strong>
+                  <em id="donutCenterDelta">+7.8% (+1조 1,230억)</em>
+                </div>
+              </div>
+              <div id="accountDonutLegend" class="donut-legend"></div>
+            </div>
+            <div id="donutNoteBox" class="wf-detail-banner" style="background:var(--lavender-soft);">
+              전체 예산의 80.2%를 차지하며 해양수도·민생경제·시민행복 핵심 사업을 뒷받침합니다.
+            </div>
+          </div>
+        </div>
+
+        <!-- Switchable Detail Tables: 회계별 총괄표 vs 재원별 세입 구조표 -->
+        <div class="mbe-card mbe-card--offset-ink">
+          <div class="card-subtitle-row" style="flex-wrap:wrap;">
+            <div class="tab-bar">
+              <button type="button" data-struct-tab="revenue" class="tab-btn active">재원별 세입 구조 및 구성비 변화</button>
+              <button type="button" data-struct-tab="account" class="tab-btn">회계별 총괄 규모 비교표</button>
+            </div>
+            <span class="pill-badge">핵심 특징: <strong>지방교부세 +28.2% · 국고보조금 +10.1% 확대</strong></span>
+          </div>
+
+          <!-- Panel 1: Revenue Structure -->
+          <div data-struct-panel="revenue">
+            <div class="stacked-compare-wrap">
+              <div class="stacked-row">
+                <strong style="font-size:13px;">2026 당초</strong>
+                <div class="stacked-bar">
+                  <div class="stacked-seg" style="width:36.6%; background:#F7BDCC;">자체재원 36.6%</div>
+                  <div class="stacked-seg" style="width:50.0%; background:#B5B6E6;">이전재원 50.0%</div>
+                  <div class="stacked-seg" style="width:9.0%; background:#EAC6D0;">내부 9.0%</div>
+                  <div class="stacked-seg" style="width:4.4%; background:#E5E7EB;">4.4%</div>
+                </div>
+              </div>
+              <div class="stacked-row">
+                <strong style="font-size:13px;">2027 예산안</strong>
+                <div class="stacked-bar">
+                  <div class="stacked-seg" style="width:33.8%; background:#F7B4C6;">자체재원 33.8%</div>
+                  <div class="stacked-seg" style="width:52.8%; background:#9FA0E0;">이전재원 52.8% (교부세+보조금)</div>
+                  <div class="stacked-seg" style="width:9.2%; background:#EAC6D0;">내부 9.2%</div>
+                  <div class="stacked-seg" style="width:4.2%; background:#E5E7EB;">4.2%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mbe-table-wrap">
+              <table class="mbe-table">
+                <thead>
+                  <tr>
+                    <th>재원 구분</th>
+                    <th>세입 항목</th>
+                    <th class="num">2027년(안)</th>
+                    <th class="num">구성비</th>
+                    <th class="num">2026년 당초</th>
+                    <th class="num">증감액</th>
+                    <th class="num">증감률</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td rowspan="2"><strong>자체재원</strong></td>
+                    <td>지방세</td>
+                    <td class="num"><strong>53,845억</strong></td>
+                    <td class="num">27.8%</td>
+                    <td class="num">53,508억</td>
+                    <td class="num">+337억</td>
+                    <td class="num">+0.6%</td>
+                  </tr>
+                  <tr>
+                    <td>세외수입</td>
+                    <td class="num"><strong>11,585억</strong></td>
+                    <td class="num">6.0%</td>
+                    <td class="num">12,142억</td>
+                    <td class="num badge-down">-557억</td>
+                    <td class="num badge-down">-4.6%</td>
+                  </tr>
+                  <tr>
+                    <td rowspan="2"><strong>이전재원</strong></td>
+                    <td>지방교부세</td>
+                    <td class="num"><strong>24,137억</strong></td>
+                    <td class="num">12.5%</td>
+                    <td class="num">18,832억</td>
+                    <td class="num badge-up">+5,305억</td>
+                    <td class="num badge-up">+28.2%</td>
+                  </tr>
+                  <tr>
+                    <td>국고보조금</td>
+                    <td class="num"><strong>77,927억</strong></td>
+                    <td class="num">40.3%</td>
+                    <td class="num">70,806억</td>
+                    <td class="num badge-up">+7,121억</td>
+                    <td class="num badge-up">+10.1%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>내부거래</strong></td>
+                    <td>보전수입 등 내부거래</td>
+                    <td class="num"><strong>17,769억</strong></td>
+                    <td class="num">9.2%</td>
+                    <td class="num">16,069억</td>
+                    <td class="num badge-up">+1,700억</td>
+                    <td class="num badge-up">+10.6%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>지방채</strong></td>
+                    <td>지방채 (*지역개발기금 350억 별도)</td>
+                    <td class="num"><strong>8,250억</strong></td>
+                    <td class="num">4.2%</td>
+                    <td class="num">7,954억</td>
+                    <td class="num">+296억</td>
+                    <td class="num">+3.7%</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td colspan="2">총계 (세입·세출 합계)</td>
+                    <td class="num">193,513억 (19조 3,513억)</td>
+                    <td class="num">100.0%</td>
+                    <td class="num">179,311억</td>
+                    <td class="num badge-up">+14,202억</td>
+                    <td class="num badge-up">+7.9%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel 2: Account Table -->
+          <div data-struct-panel="account" style="display:none;">
+            <div class="mbe-table-wrap">
+              <table class="mbe-table">
+                <thead>
+                  <tr>
+                    <th>회계 구분</th>
+                    <th class="num">2027년(안)</th>
+                    <th class="num">구성비</th>
+                    <th class="num">2026년 당초</th>
+                    <th class="num">증감액</th>
+                    <th class="num">증감률</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="total-row">
+                    <td>총계</td>
+                    <td class="num">19조 3,513억 원 (193,513억)</td>
+                    <td class="num">100.0%</td>
+                    <td class="num">17조 9,311억 원</td>
+                    <td class="num badge-up">+1조 4,202억 원</td>
+                    <td class="num badge-up">+7.9%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>일반회계</strong></td>
+                    <td class="num">15조 5,276억 원</td>
+                    <td class="num">80.2%</td>
+                    <td class="num">14조 4,046억 원</td>
+                    <td class="num badge-up">+1조 1,230억 원</td>
+                    <td class="num badge-up">+7.8%</td>
+                  </tr>
+                  <tr>
+                    <td><strong>특별회계 합계</strong></td>
+                    <td class="num">3조 8,237억 원</td>
+                    <td class="num">19.8%</td>
+                    <td class="num">3조 5,265억 원</td>
+                    <td class="num badge-up">+2,972억 원</td>
+                    <td class="num badge-up">+8.4%</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-left:28px;">└ 공기업 특별회계</td>
+                    <td class="num">8,941억 원</td>
+                    <td class="num">4.6%</td>
+                    <td class="num">9,214억 원</td>
+                    <td class="num badge-down">-273억 원</td>
+                    <td class="num badge-down">-3.0%</td>
+                  </tr>
+                  <tr>
+                    <td style="padding-left:28px;">└ 기타 특별회계</td>
+                    <td class="num">2조 9,296억 원</td>
+                    <td class="num">15.2%</td>
+                    <td class="num">2조 6,051억 원</td>
+                    <td class="num badge-up">+3,245억 원</td>
+                    <td class="num badge-up">+12.5%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ====================================================================
+         Section 02: 4대 투자중점 및 16대 추진과제 조망 (Archetype 7 + Ranking)
+         ==================================================================== -->
+    <section id="sec-02" class="section-block">
+      <div class="container">
+        <div class="section-hero-row">
+          <div class="offset-number-badge lavender">
+            <span class="dot-matrix" aria-hidden="true"></span>
+            <span class="fill-circle" aria-hidden="true"></span>
+            <span class="stroke-circle" aria-hidden="true"></span>
+            <span class="num-text">02</span>
+          </div>
+          <div class="section-title-group">
+            <div class="work-review-header" style="margin-bottom:4px;">
+              <span class="target-icon" aria-hidden="true"></span>
+              <span>Strategic Framework · 4 Pillars &amp; 16 Tasks</span>
+            </div>
+            <h2>4대 투자중점 및 16대 추진과제 전체 조망</h2>
+            <p>카드를 클릭하면 해당 분야의 중점추진과제만 필터링하여 예산 규모와 증가율 순위를 비교할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <!-- Archetype 7: 4-Column Feature Grid -->
+        <div class="pillar-grid-4">
+          <article class="pillar-feature-card" data-pillar-card="marine">
+            <div class="scallop-badge">
+              <svg viewBox="0 0 24 24"><path d="M2 20c2-1 4-1 6 0s4 1 6 0 4-1 6 0M4 15l8-11 8 11H4z"/></svg>
+            </div>
+            <h3>➊ 세계를 연결하는<br/>해양수도</h3>
+            <div class="pillar-budget-num">1조 89억</div>
+            <span class="pillar-growth-pill">전년 대비 +30.7%</span>
+            <ul class="pillar-mini-list">
+              <li>• 해양수도 핵심 기반 (2,645억)</li>
+              <li>• 해양 AI 대전환 (1,040억)</li>
+              <li>• 라이프스타일 관광 (4,028억)</li>
+              <li>• 모두의 스포츠 도시 (2,376억)</li>
+            </ul>
+          </article>
+
+          <article class="pillar-feature-card" data-pillar-card="econ">
+            <div class="scallop-badge">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>➋ 미래를 열어가는<br/>혁신경제도시</h3>
+            <div class="pillar-budget-num">1조 32억</div>
+            <span class="pillar-growth-pill">전년 대비 +24.9%</span>
+            <ul class="pillar-mini-list">
+              <li>• 민생경제 활력 제고 (3,858억)</li>
+              <li>• 지역산업 혁신생태계 (1,343억)</li>
+              <li>• 미래성장 인재·연구 (3,742억)</li>
+              <li>• 청년 미래도시 (1,089억)</li>
+            </ul>
+          </article>
+
+          <article class="pillar-feature-card" data-pillar-card="balance">
+            <div class="scallop-badge">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+            </div>
+            <h3>➌ 어디나 살기좋은<br/>균형성장도시</h3>
+            <div class="pillar-budget-num">1조 7,519억</div>
+            <span class="pillar-growth-pill">전년 대비 +12.8%</span>
+            <ul class="pillar-mini-list">
+              <li>• 미래지향 도시공간 (3,906억)</li>
+              <li>• 스마트 안전도시 (2,009억)</li>
+              <li>• 저탄소 그린·파크 (4,570억)</li>
+              <li>• 지속가능 시민교통 (7,034억)</li>
+            </ul>
+          </article>
+
+          <article class="pillar-feature-card" data-pillar-card="welfare">
+            <div class="scallop-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.5-8.5C.5 9 2.5 5 6.5 5c2.3 0 4 1.3 5.5 3 1.5-1.7 3.2-3 5.5-3 4 0 6 4 4 7.5C19 16.6 12 21 12 21z"/></svg>
+            </div>
+            <h3>➍ 모두가 건강한<br/>시민행복도시</h3>
+            <div class="pillar-budget-num">9조 540억</div>
+            <span class="pillar-growth-pill">전년 대비 +11.9%</span>
+            <ul class="pillar-mini-list">
+              <li>• 두터운 복지 상생 (4조 3,438억)</li>
+              <li>• 활기찬 노후 행복 (3조 332억)</li>
+              <li>• 따뜻한 가정 돌봄 (1조 3,847억)</li>
+              <li>• 건강한 삶 안심 (2,923억)</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- 16 Tasks Interactive Ranking Explorer -->
+        <div class="mbe-card mbe-card--offset-pink">
+          <div class="card-subtitle-row" style="flex-wrap:wrap;">
+            <h3>16대 중점추진과제 인터랙티브 랭킹 비교</h3>
+            <span class="pill-badge">항목을 클릭하면 하단에 세부 사업이 표시됩니다</span>
+          </div>
+
+          <div class="ranking-controls">
+            <div class="filter-pills">
+              <button type="button" data-rank-filter="all" class="chip-btn active">전체 (16)</button>
+              <button type="button" data-rank-filter="marine" class="chip-btn">해양수도 (4)</button>
+              <button type="button" data-rank-filter="econ" class="chip-btn">혁신경제 (4)</button>
+              <button type="button" data-rank-filter="balance" class="chip-btn">균형성장 (4)</button>
+              <button type="button" data-rank-filter="welfare" class="chip-btn">시민행복 (4)</button>
+            </div>
+            <div class="sort-pills">
+              <span style="font-size:12.5px; font-weight:700; color:#4B5563;">정렬 기준:</span>
+              <button type="button" data-rank-sort="growth" class="chip-btn active">증가율 순 (%)</button>
+              <button type="button" data-rank-sort="budget" class="chip-btn">예산 규모 순</button>
+              <button type="button" data-rank-sort="delta" class="chip-btn">순증액 순</button>
+            </div>
+          </div>
+
+          <div id="rankingList" class="ranking-list"></div>
+          <div id="taskInspector" class="task-inspector"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ====================================================================
+         Section 03: 분야별 심층 시각화 (PDF Pages 4~5)
+         ==================================================================== -->
+    <section id="sec-03" class="section-block">
+      <div class="container">
+        <div class="section-hero-row">
+          <div class="offset-number-badge">
+            <span class="dot-matrix" aria-hidden="true"></span>
+            <span class="fill-circle" aria-hidden="true"></span>
+            <span class="stroke-circle" aria-hidden="true"></span>
+            <span class="num-text">03</span>
+          </div>
+          <div class="section-title-group">
+            <div class="work-review-header" style="margin-bottom:4px;">
+              <span class="target-icon" aria-hidden="true"></span>
+              <span>Sector Deep-Dive · 2026 vs 2027 Key Projects</span>
+            </div>
+            <h2>4대 분야별 핵심 증액·신규 사업 심층 시각화</h2>
+            <p>각 분야 탭을 선택해 2026년 당초 대비 2027년 예산안의 주요 단위사업 변화와 4대 세부 전략을 확인하세요.</p>
+          </div>
+        </div>
+
+        <div class="deepdive-header-tabs">
+          <button type="button" data-dd-tab="marine" class="dd-tab active">
+            <span>분야 01 · +30.7%</span>
+            <strong>➊ 해양수도 부산 (1조 89억)</strong>
+          </button>
+          <button type="button" data-dd-tab="econ" class="dd-tab">
+            <span>분야 02 · +24.9%</span>
+            <strong>➋ 혁신경제도시 (1조 32억)</strong>
+          </button>
+          <button type="button" data-dd-tab="balance" class="dd-tab">
+            <span>분야 03 · +12.8%</span>
+            <strong>➌ 균형성장도시 (1조 7,519억)</strong>
+          </button>
+          <button type="button" data-dd-tab="welfare" class="dd-tab">
+            <span>분야 04 · +11.9%</span>
+            <strong>➍ 시민행복도시 (9조 540억)</strong>
+          </button>
+        </div>
+
+        <div id="deepDiveContent" class="mbe-card mbe-card--offset-lavender"></div>
+      </div>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ====================================================================
+         Section 04: Archetype 4 MBE Stepped Timeline (2027 주요 인프라 일정)
+         ==================================================================== -->
+    <section id="sec-04" class="section-block">
+      <div class="container">
+        <div class="section-hero-row">
+          <div class="offset-number-badge lavender">
+            <span class="dot-matrix" aria-hidden="true"></span>
+            <span class="fill-circle" aria-hidden="true"></span>
+            <span class="stroke-circle" aria-hidden="true"></span>
+            <span class="num-text">04</span>
+          </div>
+          <div class="section-title-group">
+            <div class="work-review-header" style="margin-bottom:4px;">
+              <span class="target-icon" aria-hidden="true"></span>
+              <span>2027 Infrastructure &amp; Mobility Stepped Timeline</span>
+            </div>
+            <h2>2027년 시민 체감 인프라·교통 주요 일정 로드맵</h2>
+            <p>양산선 개통(1월)부터 수정산터널 무료화(4월), 부산형 통합패스 시행(5월)까지 계단식 노드를 클릭해 확인하세요.</p>
+          </div>
+        </div>
+
+        <div id="roadmapGrid" class="stepped-timeline-grid"></div>
+        <div id="roadmapDetail" class="timeline-detail-box"></div>
+      </div>
+    </section>
+
+    <div class="section-divider-line"></div>
+
+    <!-- ====================================================================
+         Section 05: 2027년 이렇게 달라집니다 — Before & After (PDF Page 6)
+         ==================================================================== -->
+    <section id="sec-05" class="section-block">
+      <div class="container">
+        <div class="section-hero-row">
+          <div class="offset-number-badge">
+            <span class="dot-matrix" aria-hidden="true"></span>
+            <span class="fill-circle" aria-hidden="true"></span>
+            <span class="stroke-circle" aria-hidden="true"></span>
+            <span class="num-text">05</span>
+          </div>
+          <div class="section-title-group">
+            <div class="work-review-header" style="margin-bottom:4px;">
+              <span class="target-icon" aria-hidden="true"></span>
+              <span>Before &amp; After · Citizen Life Impact Explorer</span>
+            </div>
+            <h2>2027년 이렇게 달라집니다: 시민 생활 체감 변화</h2>
+            <p>관심 분야 버튼을 선택하거나 키워드(예: 동백전, 터널, 출산, 청년, 기초연금)를 입력해 달라지는 제도를 찾아보세요.</p>
+          </div>
+        </div>
+
+        <div class="citizen-toolbar">
+          <div class="filter-pills">
+            <button type="button" data-ba-persona="all" class="chip-btn active">전체보기 (11)</button>
+            <button type="button" data-ba-persona="transit" class="chip-btn">교통·출퇴근</button>
+            <button type="button" data-ba-persona="biz" class="chip-btn">민생·소상공인</button>
+            <button type="button" data-ba-persona="youth" class="chip-btn">청년·일자리·주거</button>
+            <button type="button" data-ba-persona="family" class="chip-btn">결혼·출산·보육</button>
+            <button type="button" data-ba-persona="senior" class="chip-btn">어르신·복지</button>
+            <button type="button" data-ba-persona="safety" class="chip-btn">기후·응급의료</button>
+          </div>
+
+          <div class="search-input-wrap">
+            <input
+              type="search"
+              id="baSearchInput"
+              placeholder="🔎 정책 검색 (예: 동백전, 아이맞이, 무료화)"
+              aria-label="정책 키워드 검색"
+            />
+          </div>
+        </div>
+
+        <div id="baCardsGrid" class="ba-cards-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-logo" style="margin-bottom:6px;">
+          <span class="target-icon" aria-hidden="true"></span>
+          <span>“시민의 소중한 재원이 부산의 새로운 미래를 여는 데 알뜰히 쓰이도록 하겠습니다”</span>
+        </div>
+        <p style="margin:0; font-size:13px; color:#6B7280;">
+          자료 출처: 부산광역시 예산담당관 예산총괄팀 보도자료 (2026. 11. 9.) · 디자인 시스템: MBE Pastel Neo-Memphis (`DESIGN.md`)
+        </p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a
+          href="./assets/11-9(%EC%9B%94)%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C_%EC%9A%94%EC%95%BD_%EC%8B%9C%EA%B0%81%ED%99%94.pdf"
+          download="11-9(월)_보도자료_요약_시각화.pdf"
+          data-download-summary-pdf
+          class="mbe-btn mbe-btn--sm"
+        >
+          ⬇ 요약 PDF 다운로드
+        </a>
+        <a href="#briefing-hub" class="mbe-btn mbe-btn--sm mbe-btn--lavender">
+          ▶ 발표 영상 다시보기
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Summary PDF Preview Modal
+       ====================================================================== -->
+  <div id="pdfPreviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="요약 시각화 PDF 미리보기">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="work-review-header">
+          <span class="target-icon" aria-hidden="true"></span>
+          <span>요약 시각화 보고서 미리보기 (6 Pages)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <a
+            href="./assets/11-9(%EC%9B%94)%20%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C_%EC%9A%94%EC%95%BD_%EC%8B%9C%EA%B0%81%ED%99%94.pdf"
+            download="11-9(월)_보도자료_요약_시각화.pdf"
+            data-download-summary-pdf
+            class="mbe-btn mbe-btn--sm"
+          >
+            ⬇ 파일 저장
+          </a>
+          <button type="button" id="closePdfModalBtn" class="ctrl-chip">✕ 닫기</button>
+        </div>
+      </div>
+      <div class="modal-body" id="pdfModalBody">
+        <div id="pdfCanvasContainer" class="pdf-canvas-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
